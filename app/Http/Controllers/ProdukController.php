@@ -24,27 +24,28 @@ class ProdukController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
-            'nama_produk'=> 'required',
-            'harga'=> 'required',
-            'kategori_id'=> 'required',
-            'status_id'=> 'required',
+        $validated = $request->validate([
+            'nama_produk' => 'required|string|max:255',
+            'harga'       => 'required|numeric',
+            'kategori_id' => 'required|exists:kategori,id',
+            'status_id'   => 'required|exists:status,id',
         ]);
 
-        Produk::create($request->all());
+        Produk::create($validated);
 
         return redirect()->back()->with('success', 'Produk berhasil ditambahkan');
     }
 
-    public function update(Request $request, Produk $produk)
+    public function update(Request $request, $id)
     {
-        $request->validate([
-            'nama_produk'=> 'required',
-            'harga'=> 'required',
+        $validated = $request->validate([
+            'nama_produk' => 'required|string|max:255',
+            'harga'       => 'required|numeric',
+            'kategori_id' => 'required|exists:kategori,id',
+            'status_id'   => 'required|exists:status,id',
         ]);
 
-        // $produk = Produk::findOrFail($id);
-        $produk->update($request->all());
+        Produk::findOrFail($id)->update($validated);
 
         return redirect()->back()->with('success', 'Produk berhasil diupdate');
     }
@@ -52,9 +53,10 @@ class ProdukController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Produk $produk)
+    public function destroy($id)
     {
-        $produk->delete();
+        Produk::findOrFail($id)->delete();
+
         return redirect()->back()->with('success', 'Produk berhasil dihapus');
     }
 }
