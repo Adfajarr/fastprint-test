@@ -1,9 +1,7 @@
 import { router } from '@inertiajs/react';
 import { useState } from 'react';
-
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 
@@ -32,7 +30,7 @@ export default function CreateProduct({ kategori, status }: any) {
                         const form = e.target as any;
 
                         router.post(
-                            route('produk.store'),
+                            '/produk',
                             {
                                 nama_produk: form.nama_produk.value,
                                 harga: form.harga.value,
